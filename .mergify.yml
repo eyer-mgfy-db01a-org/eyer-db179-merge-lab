@@ -1,0 +1,14 @@
+queue_rules:
+  - name: db179q
+    queue_conditions:
+      - "base=main"
+    merge_conditions: []
+
+pull_request_rules:
+  - name: db179 team-gated merge
+    conditions:
+      - "base=main"
+      - "author=@eyer-mgfy-db01a-org/db179-mergers"
+    actions:
+      merge:
+        method: merge
